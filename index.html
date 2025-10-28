@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>防災アプリUI (音声再生付き)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <audio id="buzzer-sound" src="buzzer.mp3" loop preload="auto"></audio>
+
+    <div class="ui-container">
+
+        <section id="screen-main" class="screen main-screen active">
+            <div class="screen-header">
+                <h2>防災アプリ</h2>
+            </div>
+            <div class="main-features">
+                <div class="feature-item" data-target-screen="screen-buzzer">
+                    <i class="fas fa-flashlight feature-icon"></i>
+                    <p>懐中電灯</p>
+                </div>
+                <div class="feature-item" data-target-screen="screen-buzzer">
+                    <i class="fas fa-bell feature-icon"></i>
+                    <p>ブザー</p>
+                </div>
+            </div>
+            <button class="action-button sos-button" data-target-screen="screen-sos-confirm">
+                <span class="sos-icon-large">((sos))</span>
+                救助を求める
+            </button>
+        </section>
+
+        <section id="screen-sos-confirm" class="screen">
+            <div class="screen-header">
+                <span class="sos-icon">((sos))</span>
+            </div>
+            <p class="question">本当に救助を求めますか？</p>
+            <div class="button-group-vertical">
+                <button class="action-button red-button">救助を求める</button>
+                <button class="action-button" data-target-screen="screen-main">求めない</button>
+            </div>
+        </section>
+
+        <section id="screen-buzzer" class="screen">
+            <div class="screen-header">
+                <i class="fas fa-bell large-bell"></i>
+            </div>
+            <p class="question">本当にブザーを鳴らしますか？</p>
+            <div class="slide-to-confirm">
+                <div class="slider-track" id="slider-track">
+                    <div class="slider-handle" id="slider-handle">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <p class="slide-text">鳴らすにはスライドする</p>
+                </div>
+            </div>
+            
+            <button id="stop-buzzer-button" class="action-button stop-button" disabled style="margin-top: 20px;">
+                <i class="fas fa-stop-circle"></i> ブザーを停止
+            </button>
+
+            <button class="back-button" data-target-screen="screen-main" style="margin-top: 10px;">&larr; 戻る</button>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

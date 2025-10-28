@@ -1,0 +1,267 @@
+/* 基本的なリセットとフォント */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* 画面を上部に寄せる */
+    min-height: 100vh;
+}
+
+/* UI全体を囲むコンテナ (画面を重ねて表示) */
+.ui-container {
+    display: block;
+    position: relative;
+    width: 300px; /* 画面の幅に合わせてコンテナ幅を固定 */
+    height: 600px; /* 画面の高さに合わせてコンテナ高さを固定 */
+}
+
+/* 各スマートフォンの画面をシミュレートするコンテナ */
+.screen {
+    width: 300px;
+    height: 600px;
+    border: 5px solid #333;
+    border-radius: 30px;
+    background-color: white;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+    padding: 30px 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: absolute; /* 画面を重ねて配置 */
+    top: 0;
+    left: 0;
+    
+    /* 画面遷移用 */
+    opacity: 0;
+    pointer-events: none; /* 非表示時はクリック不可にする */
+    transition: opacity 0.3s ease-in-out; 
+}
+
+/* 現在アクティブな画面 */
+.screen.active {
+    opacity: 1;
+    pointer-events: auto; /* 表示時はクリック可能にする */
+}
+
+/* ヘッダーのSOSアイコンとベルアイコン */
+.screen-header {
+    width: 100%;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.sos-icon {
+    font-size: 24px;
+    font-weight: bold;
+    color: #cc0000;
+    border: 2px solid #cc0000;
+    border-radius: 50%;
+    padding: 5px 10px;
+}
+
+.large-bell {
+    font-size: 40px;
+    color: #333;
+    margin-top: 10px;
+}
+
+.question {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 50px;
+}
+
+/* -------------------------------------- */
+/* アクションボタンのスタイル */
+/* -------------------------------------- */
+.action-button {
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    background-color: white;
+    color: #333;
+    transition: background-color 0.2s;
+}
+
+.action-button:hover {
+    background-color: #f5f5f5;
+}
+
+.red-button {
+    background-color: #cc0000;
+    color: white;
+    border-color: #cc0000;
+}
+
+.red-button:hover {
+    background-color: #aa0000;
+}
+
+.button-group-vertical {
+    width: 100%;
+    max-width: 250px;
+    position: absolute; /* 画面下部に固定 */
+    bottom: 30px;
+}
+
+.back-button {
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* -------------------------------------- */
+/* 中央画面のスタイル (screen-main) */
+/* -------------------------------------- */
+.main-screen h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.main-features {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    background-color: #eee;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80px;
+    transition: background-color 0.2s;
+}
+
+.feature-item:hover {
+    background-color: #ddd;
+}
+
+.feature-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* SOSボタン (中央下部の丸いボタン) */
+.sos-button {
+    background-color: #cc0000;
+    color: white;
+    border-color: #cc0000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1.2;
+    padding: 20px;
+    border-radius: 50%; /* 丸くする */
+    width: 120px;
+    height: 120px;
+    position: absolute;
+    bottom: 100px; 
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.sos-icon-large {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* -------------------------------------- */
+/* スライドして確認のUI (画面3: screen-buzzer) */
+/* -------------------------------------- */
+.slide-to-confirm {
+    position: absolute;
+    bottom: 30px;
+    width: 90%;
+    max-width: 250px;
+    height: 60px;
+    background-color: #ffcc00; /* 黄色 */
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.slider-track {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    /* スライド完了前のトラックの背景として機能 */
+}
+
+.slider-handle {
+    height: 100%;
+    width: 60px;
+    background-color: #f7a500; /* ハンドルの色 */
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    cursor: grab;
+    touch-action: pan-y; /* 縦スクロールは許可し、横のタッチ操作を制御 */
+    transition: left 0.1s ease-out; /* JavaScriptでスライド中にリセットされるが、指を離した時のアニメーションに役立つ */
+}
+
+.slide-text {
+    color: #333;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 60px; /* 中央揃えのため */
+    position: absolute;
+    left: 70px; 
+    user-select: none; /* テキスト選択を防止 */
+}
+/* ... (前回の style.css のコードはすべて維持) ... */
+
+/* -------------------------------------- */
+/* 停止ボタンのスタイル追加 */
+/* -------------------------------------- */
+.stop-button {
+    background-color: #333;
+    color: white;
+    border-color: #333;
+    width: 90%;
+    max-width: 250px;
+}
+
+.stop-button:hover:not(:disabled) {
+    background-color: #555;
+}
+
+.stop-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* -------------------------------------- */
+/* スライドして確認のUI (微調整) */
+/* -------------------------------------- */
+.slide-to-confirm {
+    /* ... (CSSを維持) ... */
+    margin-bottom: 20px; /* 停止ボタンとの間にスペースを追加 */
+}
